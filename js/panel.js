@@ -30,6 +30,20 @@ window.Panel = (() => {
     return [null, tag];
   }
 
+  // Our own window, so the browser's "This page says" box never appears.
+  function askValue(p, now, set) {
+    const d = el("dialog", "val"), form = el("form"), input = el("input"), row = el("div", "yesno");
+    form.method = "dialog";
+    Object.assign(input, { type: "number", min: p.min, max: p.max, step: "any", value: now, required: true });
+    const ok = el("button", "go", "OK"), cancel = el("button", "", "Cancel");
+    ok.value = "ok"; cancel.type = "button"; cancel.onclick = () => d.close();
+    row.append(ok, cancel);
+    form.append(el("h3", null, `Enter a value for ${p.name}`), el("p", null, `From ${p.min} to ${p.max}`), input, row);
+    d.append(form); document.body.append(d);
+    d.onclose = () => { if (d.returnValue === "ok") set(Number(input.value)); d.remove(); };
+    d.showModal(); input.select();
+  }
+
   function control(p, strip, slider, done) {
     const k = el("div", slider ? "slider" : "knob"), face = el("div", "face"), val = el("output");
     let v = p.value;
@@ -51,7 +65,7 @@ window.Panel = (() => {
     };
     k.addEventListener("wheel", (e) => { e.preventDefault(); set(v - Math.sign(e.deltaY) * step); }, { passive: false });
     k.onkeydown = (e) => { if (e.key === "ArrowUp") set(v + step); if (e.key === "ArrowDown") set(v - step); };
-    k.ondblclick = () => { const t = prompt(`${p.name} (${p.min} to ${p.max})`, v); if (t !== null && t.trim() !== "" && !isNaN(t)) set(Number(t)); };
+    k.ondblclick = () => askValue(p, v, set);
     draw(); k.append(face, val, el("span", null, p.name));
     return k;
   }
@@ -82,11 +96,13 @@ window.Panel = (() => {
       if (eq) k.style.left = `${((x[i] ?? 116 + i * 97) / 1148) * 100}%`;
       (eq ? stage : knobs).append(k);
     });
+    const switches = el("div", "toggles");
     for (const p of (b.params || []).filter((p) => p.toggle)) {
       const t = el("button", "power", `${p.name} ${p.value ? "ON" : "OFF"}`); t.setAttribute("aria-pressed", !!p.value);
       t.onclick = () => { on.param(p, p.value ? 0 : 1); t.setAttribute("aria-pressed", !!p.value); t.textContent = `${p.name} ${p.value ? "ON" : "OFF"}`; };
-      t.dataset.help = p.name; knobs.append(t);
+      t.dataset.help = p.name; switches.append(t);
     }
+    if (switches.childElementCount) knobs.append(switches);
     stage.append(knobs); box.textContent = ""; box.append(top, stage);
   }
   return { render };

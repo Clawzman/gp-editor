@@ -38,10 +38,11 @@ aside{max-height:32vh}main{overflow:visible}textarea{min-width:100%}
 .rack{overflow-x:auto;justify-content:flex-start}.rack::before{display:none}.rack li{flex:0 0 68px}.rack li::before{content:"";position:absolute;left:0;right:0;top:29px;height:4px;background:#7b5cff}.rack .movable img,.rack .movable strong{touch-action:none}.rack li:not(.movable) img{touch-action:auto}
 .top{flex-wrap:wrap}.top .hint{margin:0;max-width:100%;width:100%;min-height:18px}
 .stage,.stage.stomp,.stage.plain{width:100%;margin:0}
-.stage.wide,.stage.stomp{aspect-ratio:auto;background-position:left top}
-.stage.wide{background-size:100% auto}.stage.wide::before{content:"";display:block;padding-top:50.5%}
-.stage.stomp{background-size:159.4% auto}.stage.stomp::before{content:"";display:block;padding-top:80.5%}
-.stage.wide .knobs,.stage.stomp .knobs,.stage.cab .knobs,.stage.amp .knobs{position:static;justify-content:center;gap:12px;padding:10px 0}
+.knob .face{width:46px;height:46px}.knob{font-size:10px}.knobs .power{padding:4px 8px;font-size:11px}
+.stomp .knobs{top:6%;bottom:27%;align-content:center;row-gap:4px}
+.stage.wide .knobs{left:2%;right:2%;bottom:5%;flex-wrap:wrap;gap:1%}
+.stage.wide .knobs>.knob{flex:1 1 0;min-width:0;max-width:44px;font-size:9px}.stage.wide .knob .face{width:100%;height:auto;aspect-ratio:1}.stage.wide .knob output{padding:0 3px}
+.stage.cab .knobs{top:23%;left:9%;right:auto;bottom:auto}.stage.cab .knobs>.knob{flex:0 0 40px}
 .eq .slider .face{width:22px;height:23px;margin-top:-11px}.eq .slider{font-size:9px}.eq{margin-bottom:12px}
 }
 dialog a.d-new{color:#3dffa0;font-weight:700}
@@ -62,3 +63,4 @@ input.fill::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;
 .g5-menu button:hover,.g5-menu button:focus-visible{background:linear-gradient(90deg,#1673ff,#a13cff);color:#fff;border-radius:7px}
 .rack img{width:74px}.rack .nsbox{margin:11px auto}.rack::before{top:42px}
 @media (max-width:900px){.rack li::before{top:32px}}
+.toggles{flex-basis:100%;display:flex;justify-content:center;gap:8px}dialog.val{width:300px}dialog.val h3{margin:0}dialog.val input{width:100%;margin-bottom:14px;font-size:20px}
