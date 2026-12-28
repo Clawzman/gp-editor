@@ -100,7 +100,7 @@ window.Panel = (() => {
     for (const p of (b.params || []).filter((p) => p.toggle)) {
       const t = el("button", "power", `${p.name} ${p.value ? "ON" : "OFF"}`); t.setAttribute("aria-pressed", !!p.value);
       t.onclick = () => { on.param(p, p.value ? 0 : 1); t.setAttribute("aria-pressed", !!p.value); t.textContent = `${p.name} ${p.value ? "ON" : "OFF"}`; };
-      t.dataset.help = p.name; switches.append(t);
+      t.dataset.help = p.name; (tag === "AMP" ? knobs : switches).append(t); // amps keep them beside the knobs
     }
     if (switches.childElementCount) knobs.append(switches);
     stage.append(knobs); box.textContent = ""; box.append(top, stage);
